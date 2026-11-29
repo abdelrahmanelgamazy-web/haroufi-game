@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6c63ff"><title>حروفي الجميلة</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap');*{box-sizing:border-box}body{margin:0;font-family:'Cairo',sans-serif;background:linear-gradient(135deg,#e9f8ff,#fff5df);color:#26324a;min-height:100vh;padding:18px}.wrap{max-width:720px;margin:auto}.panel{background:#fff;border-radius:28px;padding:24px;box-shadow:0 12px 36px #253b5320;text-align:center}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.pill{background:#f2edff;border-radius:20px;padding:8px 14px;font-weight:800;color:#6454ce}.progress{height:12px;background:#e9eaf2;border-radius:10px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ffbe55,#6c63ff);transition:width .3s}.hero{font-size:70px;margin:8px}.letter{font-size:100px;font-weight:900;color:#6c63ff;line-height:1.25;text-shadow:3px 5px #e3dcff}.prompt{font-size:23px;font-weight:800;margin:12px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.choice{border:3px solid #e8e7f4;background:#fafaff;border-radius:20px;padding:15px 10px;font-family:inherit;font-size:21px;font-weight:800;cursor:pointer;transition:.15s;color:#29344b}.choice:hover{transform:translateY(-2px);border-color:#aaa0ff}.choice:disabled{cursor:default}.choice.correct{background:#e0f8e8;border-color:#45b66c}.choice.wrong{background:#fff0e8;border-color:#f28b6c}.choice .emoji{font-size:38px;display:block}.btn{border:0;border-radius:18px;padding:14px 24px;background:#6c63ff;color:white;font:800 20px 'Cairo',sans-serif;cursor:pointer;margin-top:16px}.btn.alt{background:#ffb84d;color:#563b00}.feedback{font-size:22px;font-weight:900;min-height:42px;margin-top:12px}.hide{display:none}.tiny{color:#7d8497;font-size:14px}.stars{font-size:34px;color:#ffb840}.cardletter{display:inline-flex;background:#f2edff;color:#6c63ff;border-radius:12px;padding:4px 10px;font-weight:900;font-size:18px}@media(max-width:500px){body{padding:12px}.panel{padding:18px}.letter{font-size:84px}.prompt{font-size:20px}.choice{font-size:18px;padding:12px 8px}.choice .emoji{font-size:32px}}
+</style></head><body><div class="wrap"><div class="panel" id="home"><div class="hero">🌈 🧸 ✨</div><h1 style="font-size:36px;color:#6c63ff;margin:0">حروفي الجميلة</h1><p style="font-size:21px;font-weight:800">يلا نتعلم الحروف ونلعب!</p><p>اختار الإجابة الصحيحة في كل كارت، واجمع النجوم!</p><button class="btn" onclick="start()">ابدأ اللعب 🚀</button><p class="tiny">لعبة تعليمية ممتعة لتعلم الحروف العربية</p></div>
+<div class="panel hide" id="game"><div class="top"><div class="pill" id="counter"></div><div class="pill">⭐ <span id="score">0</span></div></div><div class="progress"><div class="bar" id="bar"></div></div><div class="letter" id="letter"></div><div class="hero" id="picture"></div><div class="prompt" id="prompt"></div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><button class="btn hide" id="next" onclick="advance()">الكارت التالي ➜</button></div>
+<div class="panel hide" id="end"><div class="hero">🏆🎉🌟</div><h1 style="color:#6c63ff">أحسنت يا بطل!</h1><p style="font-size:23px;font-weight:800">خلصت لعبة حروفي الجميلة!</p><div class="stars" id="finalstars"></div><p id="result" style="font-size:22px;font-weight:800"></p><button class="btn alt" onclick="start()">العب مرة أخرى 🔄</button></div></div>
+<script>
+const qs=[
+['أ','🍎','أي حيوان يبدأ بحرف أ؟',['جمل','باب','أسد','تفاحة'],'أسد'],
+['ب','🦆','ما الحرف الأول في كلمة بطة؟',['ت','م','ب','أ'],'ب'],
+['ت','🍎','أي صورة يناسبها حرف ت؟',['أسد','حصان','تفاحة','باب'],'تفاحة'],
+['ث','🦊','أي كلمة تبدأ بحرف ث؟',['ثعلب','بطة','قمر','باب'],'ثعلب'],
+['ج','🐪','أي حرف تبدأ به كلمة جمل؟',['د','خ','ج','ح'],'ج'],
+['ح','🐎','ما الحرف الأول في كلمة حصان؟',['ح','خ','ج','س'],'ح'],
+['خ','🐑','ما الحرف الأول في كلمة خروف؟',['خ','ح','ف','ر'],'خ'],
+['د','🐓','أي كلمة تبدأ بحرف د؟',['دجاجة','قطة','تفاحة','أسد'],'دجاجة'],
+['ذ','🐺','أي كلمة تبدأ بحرف ذ؟',['ذئب','دب','جمل','سمكة'],'ذئب'],
+['ر','🚀','ما الحرف الأول في كلمة رمان؟',['ز','ر','م','ن'],'ر'],
+['ز','🌸','أي كلمة تبدأ بحرف ز؟',['زهرة','وردة','قطة','باب'],'زهرة'],
+['س','🐟','ما الحرف الأول في كلمة سمكة؟',['ش','ص','س','م'],'س'],
+['ش','☀️','أي كلمة تبدأ بحرف ش؟',['شمس','قمر','نجم','بحر'],'شمس'],
+['ص','🐤','ما الحرف الأول في كلمة صقر؟',['س','ص','ط','ق'],'ص'],
+['ض','🐸','أي كلمة تبدأ بحرف ض؟',['ضفدع','فيل','أسد','بطة'],'ضفدع'],
+['ط','✈️','ما الحرف الأول في كلمة طائرة؟',['ت','ط','ظ','أ'],'ط'],
+['ظ','🦌','أي كلمة تبدأ بحرف ظ؟',['ظبي','ذئب','دب','جمل'],'ظبي'],
+['ع','🍇','ما الحرف الأول في كلمة عنب؟',['غ','ع','ف','ن'],'ع'],
+['غ','🦜','أي كلمة تبدأ بحرف غ؟',['غزال','عصفور','قطة','حصان'],'غزال'],
+['ف','🐘','ما الحرف الأول في كلمة فيل؟',['ف','ق','ب','ل'],'ف'],
+['ق','🌙','أي كلمة تبدأ بحرف ق؟',['قمر','شمس','نجمة','بحر'],'قمر'],
+['ك','🐶','ما الحرف الأول في كلمة كلب؟',['ق','ك','ل','ب'],'ك'],
+['ل','🍋','أي كلمة تبدأ بحرف ل؟',['ليمون','تفاح','عنب','موز'],'ليمون'],
+['م','🍌','ما الحرف الأول في كلمة موز؟',['م','ز','و','ب'],'م'],
+['ن','🐝','أي كلمة تبدأ بحرف ن؟',['نحلة','فراشة','أسد','سمكة'],'نحلة'],
+['هـ','🎁','ما الحرف الأول في كلمة هدية؟',['ح','هـ','د','ي'],'هـ'],
+['و','🌹','أي كلمة تبدأ بحرف و؟',['وردة','زهرة','تفاحة','موز'],'وردة'],
+['ي','✋','ما الحرف الأول في كلمة يد؟',['ي','د','ر','ذ'],'ي']
+];
+let idx=0,score=0,locked=false;function start(){idx=0;score=0;document.getElementById('home').classList.add('hide');document.getElementById('end').classList.add('hide');document.getElementById('game').classList.remove('hide');show()}
+function show(){locked=false;let q=qs[idx];document.getElementById('counter').textContent=`الكارت ${idx+1} من ${qs.length}`;document.getElementById('score').textContent=score;document.getElementById('bar').style.width=(idx/qs.length*100)+'%';document.getElementById('letter').textContent=q[0];document.getElementById('picture').textContent=q[1];document.getElementById('prompt').textContent=q[2];document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hide');let choices=document.getElementById('choices');choices.innerHTML='';let opts=[...q[3]];opts.sort(()=>Math.random()-.5);opts.forEach(x=>{let b=document.createElement('button');b.className='choice';b.textContent=x;b.onclick=()=>answer(b,x);choices.appendChild(b)});}
+function answer(btn,x){if(locked)return;locked=true;let q=qs[idx],correct=q[4];document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});if(x===correct){score++;document.getElementById('feedback').textContent=['برافو! 👏','إجابة رائعة! 🌟','أحسنت! 🎉','ممتاز! 🥳'][Math.floor(Math.random()*4)]}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='ولا يهمك! الإجابة الصحيحة باللون الأخضر 💚'}document.getElementById('score').textContent=score;document.getElementById('next').textContent=idx===qs.length-1?'عرض النتيجة 🏆':'الكارت التالي ➜';document.getElementById('next').classList.remove('hide')}
+function advance(){idx++;if(idx>=qs.length){document.getElementById('game').classList.add('hide');document.getElementById('end').classList.remove('hide');document.getElementById('bar').style.width='100%';document.getElementById('result').textContent=`إجابات صحيحة: ${score} من ${qs.length}`;let s=score>=24?'⭐⭐⭐':score>=15?'⭐⭐':'⭐';document.getElementById('finalstars').textContent=s}else show()}
+</script></body></html>
