@@ -1,2 +1,2 @@
-# haroufi-game
+# index.html
 لعبة حروفي الجميلة التعليميه
