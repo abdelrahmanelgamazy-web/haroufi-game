@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حروفي الجميلة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff8e8;color:#333;text-align:center}
+header{background:#ffb84d;padding:25px 12px;color:#fff}
+h1{margin:0;font-size:34px}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;border-radius:24px;padding:25px;box-shadow:0 5px 18px #0001}
+button{border:0;border-radius:15px;padding:14px 22px;margin:8px;font-size:19px;cursor:pointer;background:#55c6a9;color:white}
+button:hover{filter:brightness(.95)}
+.letter{font-size:100px;color:#ff8a42;margin:15px}
+.answers button{display:block;width:90%;margin:12px auto;background:#79a9ee}
+#feedback{font-size:22px;font-weight:bold;min-height:35px;margin:15px}
+#progress{font-size:18px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>🌈 حروفي الجميلة 🌈</h1>
+<p>هيا نتعلم الحروف العربية ونلعب معًا!</p>
+</header>
+<main>
+<div class="card" id="game">
+<h2 id="question">أهلًا يا بطل!</h2>
+<p id="progress">استعد لرحلة الحروف الجميلة</p>
+<div class="letter" id="letter">أ</div>
+<div class="answers" id="answers">
+<button onclick="startGame()">ابدأ اللعب 🎮</button>
+</div>
+<div id="feedback"></div>
+<p id="score"></p>
+</div>
+</main>
+<script>
+const questions=[
+["أ","أسد","أسد","تفاحة","باب","قلم"],
+["ب","بطة","بطة","أسد","جمل","موز"],
+["ت","تفاحة","تفاحة","قطة","دب","سمكة"],
+["ث","ثعلب","ثعلب","باب","ورد","نمر"],
+["ج","جمل","جمل","أسد","بطة","قلم"],
+["ح","حصان","حصان","تفاحة","دب","سمكة"],
+["خ","خروف","خروف","قطة","أسد","باب"],
+["د","دب","دب","جمل","موز","قلم"],
+["ذ","ذرة","ذرة","بطة","حصان","ورد"],
+["ر","رمان","رمان","أسد","قطة","باب"],
+["ز","زهرة","زهرة","دب","جمل","موز"],
+["س","سمكة","سمكة","خروف","قلم","تفاحة"],
+["ش","شمس","شمس","أسد","بطة","دب"],
+["ص","صقر","صقر","جمل","ورد","قطة"],
+["ض","ضفدع","ضفدع","سمكة","أسد","باب"],
+["ط","طائرة","طائرة","دب","موز","قلم"],
+["ظ","ظرف","ظرف","بطة","حصان","تفاحة"],
+["ع","عنب","عنب","أسد","جمل","قطة"],
+["غ","غزال","غزال","دب","سمكة","ورد"],
+["ف","فراشة","فراشة","قلم","أسد","بطة"],
+["ق","قمر","قمر","جمل","تفاحة","خروف"],
+["ك","كتاب","كتاب","دب","سمكة","ورد"],
+["ل","ليمون","ليمون","أسد","قطة","موز"],
+["م","موز","موز","جمل","قلم","بطة"],
+["ن","نمر","نمر","حصان","تفاحة","ورد"],
+["ه","هلال","هلال","أسد","سمكة","قلم"],
+["و","وردة","وردة","دب","جمل","بطة"],
+["ي","يد","يد","قطة","موز","أسد"]
+];
+let index=0,score=0,locked=false;
+function startGame(){index=0;score=0;showQuestion()}
+function showQuestion(){
+locked=false;
+let q=questions[index];
+document.getElementById("question").textContent="اختر الكلمة التي تبدأ بحرف:";
+document.getElementById("letter").textContent=q[0];
+document.getElementById("progress").textContent="السؤال "+(index+1)+" من "+questions.length;
+document.getElementById("score").textContent="⭐ نقاطك: "+score;
+document.getElementById("feedback").textContent="";
+let options=[q[2],q[3],q[4],q[5]].sort(()=>Math.random()-.5);
+let area=document.getElementById("answers");
+area.innerHTML="";
+options.forEach(option=>{
+let b=document.createElement("button");
+b.textContent=option;
+b.onclick=()=>checkAnswer(option,q[1]);
+area.appendChild(b);
+});
+}
+function checkAnswer(answer,correct){
+if(locked)return;
+locked=true;
+let feedback=document.getElementById("feedback");
+if(answer===correct){score++;feedback.textContent="🎉 أحسنت! إجابة صحيحة";feedback.style.color="green"}
+else{feedback.textContent="💛 حاول مرة أخرى! الإجابة الصحيحة: "+correct;feedback.style.color="#e58b36"}
+document.getElementById("score").textContent="⭐ نقاطك: "+score;
+let area=document.getElementById("answers");
+let b=document.createElement("button");
+b.textContent=index===questions.length-1?"عرض النتيجة 🏆":"السؤال التالي ➜";
+b.onclick=nextQuestion;
+area.appendChild(b);
+}
+function nextQuestion(){
+index++;
+if(index<questions.length){showQuestion()}
+else{finishGame()}
+}
+function finishGame(){
+document.getElementById("question").textContent="🎊 انتهت اللعبة!";
+document.getElementById("letter").textContent="🏆";
+document.getElementById("progress").textContent="أحسنت يا بطل!";
+document.getElementById("answers").innerHTML='<button onclick="startGame()">العب مرة أخرى 🔄</button>';
+document.getElementById("feedback").textContent="حصلت على "+score+" من "+questions.length+" نقطة!";
+document.getElementById("score").textContent="🌟 بطل الحروف 🌟";
+}
+</script>
+</body>
+</html>
